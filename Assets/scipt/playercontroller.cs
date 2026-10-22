@@ -1,0 +1,73 @@
+using JetBrains.Annotations;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor.Experimental.GraphView;
+using UnityEngine;
+
+public class playercontroller : MonoBehaviour
+{
+    public float movespeed = 15f; // speed at whch the paddle moves
+    public float toplimit; // bottom limit of the paddle movement 
+    public float botheight; // if true, use arrow keys; if false, use W and S 
+    public bool usearrowKeys = false;
+
+    void Update()
+    {
+        MovePaddle();
+      
+    }
+    void MovePaddle()
+    {
+        this.gameObject.transform.position = new Vector3(this . gameObject. transform.position.x, ConstrainPaddle () ,this .gameObject . transform.position.z);
+
+    }
+    float ConstrainPaddle()
+    {
+
+        float nuevaY = this.gameObject.transform.position.y + (PaddleDirection() * movespeed * Time.deltaTime);
+
+        if (nuevaY > toplimit)
+        {
+            nuevaY = toplimit;
+        }
+        if (nuevaY < botheight)
+        {
+            nuevaY = botheight;
+        }
+        return nuevaY;  
+
+    }
+    float PaddleDirection() 
+    {
+        float direccion = 0f;
+
+        if (usearrowKeys == true)
+        {
+            if (Input.GetKey(KeyCode.UpArrow))
+            {
+                direccion = 1f;
+                Debug.Log("W key is pressed");
+            }
+            if (Input.GetKey(KeyCode.DownArrow))
+            {
+                direccion = -1f;
+                Debug.Log("S key is pressed");
+            }
+
+
+        }
+
+        else
+        {
+            if (Input.GetKey(KeyCode.W))
+            {
+                direccion = 1f;
+            }
+            if (Input.GetKey(KeyCode.S))
+            {
+                direccion = -1f;
+            }
+        }
+        return direccion;
+    }
+}
