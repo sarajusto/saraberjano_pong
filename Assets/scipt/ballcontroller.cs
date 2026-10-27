@@ -6,33 +6,61 @@ public class ballcontroller : MonoBehaviour
     public float velocidad = 10f;
     private Rigidbody2D _rb;
     public game_manager game_Manager;
+    float _lastHorizontaalDirection = 1f;
     void Start()
     {
         _rb = this.gameObject.GetComponent<Rigidbody2D>();
-       
-        LaunchBall();
+
+        LaunchBall(0);
     }
 
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        _rb.velocity = _rb.velocity.normalized * velocidad;
+        if (_rb.velocity.magnitude > velocidad)
+        {
+            _rb.velocity = _rb.velocity.normalized * velocidad;
+        }
+        if (Mathf.Abs(_rb.velocity.x) >= velocidad * 0.3f)
+        {
+            _lastHorizontaalDirection = Mathf.Sign(_rb.velocity.x);
+        }
+        else
+        {
+            float yDirection = Mathf.Sign(_rb.velocity.y);
+            if (yDirection == 0f)
+            {
+                yDirection = 1f;
+            }
+            float minX = 0.3f;
+            float y = Mathf.Sqrt(1f - minX * minX);
+            _rb.velocity = new Vector2(_lastHorizontaalDirection * minX,
+                yDirection * y) * velocidad;
+
+
+
+
+        }
+
     }
-    void LaunchBall()
+    void LaunchBall(int dir)
     {
-        bool isRight = false;
-        if (Random.value > 0.5f)
+        this.transform.position = new Vector3(0, 0, 0);
+        if (dir == 0)
         {
-            isRight = true;
+            _lastHorizontaalDirection = Random.value > 0.5f ? 1f : -1f;
         }
-        float xVelocity = -1;
-        if (isRight == true)
+        else
         {
-            xVelocity = 1;
+            _lastHorizontaalDirection = dir; 
         }
-        float yVelocity = Random.Range(-1f, 1f);
-        _rb.velocity = new Vector2(xVelocity, yVelocity);
+        float yVelocity = Random.Range(-0.7f, 0.7f);
+
+        _rb.velocity = new Vector2(
+            _lastHorizontaalDirection,
+            yVelocity
+        ).normalized * velocidad;
 
 
 
@@ -40,7 +68,20 @@ public class ballcontroller : MonoBehaviour
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        Debug.Log("Ball Hit");
-        game_Manager . puntosjugador1++; 
+       if (collision.gameObject.CompareTag("wall_r"))
+       {
+            Debug.Log("right wall hited");
+            game_Manager.puntosjugador1++;
+            LaunchBall(-1);
+       }
+       if (collision.gameObject.CompareTag("wall_l"))
+       {
+            Debug.Log("left wall hited");
+            game_Manager.puntosjugador2++;
+            LaunchBall(1);
+       }
+        Debug.Log("ball hit");
+        
+       
     }
 }

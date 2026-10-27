@@ -1025,7 +1025,7 @@ GameObject:
   - component: {fileID: 1932693840}
   m_Layer: 0
   m_Name: wallform (3)
-  m_TagString: Untagged
+  m_TagString: wall_r
   m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1102,7 +1102,7 @@ GameObject:
   - component: {fileID: 1996010313}
   m_Layer: 0
   m_Name: wallform (2)
-  m_TagString: Untagged
+  m_TagString: wall_l
   m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
