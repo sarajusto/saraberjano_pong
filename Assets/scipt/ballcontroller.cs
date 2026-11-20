@@ -4,18 +4,31 @@ using UnityEngine;
 public class ballcontroller : MonoBehaviour
 {
     public float velocidad = 10f;
+    public float velocidadincrease =1; 
     private Rigidbody2D _rb;
     public game_manager game_Manager;
     float _lastHorizontaalDirection = 1f;
+    public float timeAlive = 0f;
+    AudioSource _AudioSource;
     void Start()
     {
         _rb = this.gameObject.GetComponent<Rigidbody2D>();
-
+        _AudioSource = GetComponent<AudioSource>();
         LaunchBall(0);
+    }
+    private void Update()
+    {
+        timeAlive += Time.deltaTime;
+        if (timeAlive > 2f)
+        {
+            velocidadincrease += 0.25f;
+            timeAlive = 0f;
+           
+        }
+
     }
 
 
-    // Update is called once per frame
     void FixedUpdate()
     {
         if (_rb.velocity.magnitude > velocidad)
@@ -81,7 +94,8 @@ public class ballcontroller : MonoBehaviour
             LaunchBall(1);
        }
         Debug.Log("ball hit");
-        
+        _AudioSource.Play();
+        _AudioSource. pitch = Random.Range (0.8f, 12f);
        
     }
 }
