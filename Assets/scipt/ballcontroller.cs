@@ -96,6 +96,6 @@ public class ballcontroller : MonoBehaviour
         Debug.Log("ball hit");
         _AudioSource.Play();
         _AudioSource. pitch = Random.Range (0.8f, 12f);
-       
+        game_Manager.UdeatePointsText();
     }
 }
